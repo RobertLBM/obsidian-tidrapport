@@ -3,7 +3,38 @@
 Ett Obsidian-plugin för att rapportera tid per projekt och aktivitet. Varje dag sparas som en
 vanlig anteckning med en tabell, så rapporterna går att läsa, söka i och rätta för hand.
 
-## Bygga och installera
+## Installera
+
+Tidrapport finns inte i Obsidians pluginkatalog. Installera det med BRAT eller för hand.
+
+### Med BRAT (rekommenderas)
+
+[BRAT](https://github.com/TfTHacker/obsidian42-brat) är ett plugin i Obsidians katalog som
+installerar plugins direkt från GitHub och håller dem uppdaterade.
+
+1. **Installera BRAT.** Inställningar → Community plugins. Stäng av begränsat läge om det är
+   på. Klicka **Browse**, sök efter **BRAT**, klicka **Install** och sedan **Enable**.
+2. **Lägg till Tidrapport.** Tryck `Ctrl+P`, skriv "BRAT" och välj kommandot för att lägga till
+   ett betaplugin (*Add a beta plugin for testing*). Det går också att göra under
+   Inställningar → BRAT → **Add beta plugin**.
+3. **Ange repot.** Skriv `RobertLBM/obsidian-tidrapport`, låt versionen vara den senaste, kryssa
+   i att pluginet ska slås på direkt och klicka **Add plugin**.
+
+Nya versioner kommer automatiskt när Obsidian startar, om automatisk uppdatering är påslagen i
+BRAT:s inställningar. Du kan också köra BRAT-kommandot *Check for updates* via `Ctrl+P`.
+Kommandonas namn kan skilja sig lite mellan BRAT-versioner.
+
+### För hand
+
+1. Ladda ner zip-filen, eller `main.js`, `manifest.json` och `styles.css`, från den senaste
+   [releasen](https://github.com/RobertLBM/obsidian-tidrapport/releases/latest).
+2. Lägg filerna i `<ditt valv>/.obsidian/plugins/tidrapport/`. Mappen `.obsidian` är dold.
+3. Starta om Obsidian och slå på **Tidrapport** under Inställningar → Community plugins.
+
+För att uppdatera ersätter du de tre filerna. Rör inte `data.json` i samma mapp. Där ligger dina
+inställningar.
+
+## Bygga själv
 
 ```sh
 npm install
