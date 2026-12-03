@@ -1,0 +1,375 @@
+/* Tidrapport – följer Obsidians tema via dess CSS-variabler. */
+
+/* ---------- Formulär ---------- */
+.tidrapport-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+}
+.tidrapport-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-2);
+}
+.tidrapport-field > label {
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+.tidrapport-control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-2);
+}
+.tidrapport-control input,
+.tidrapport-control select {
+  width: 100%;
+}
+.tidrapport-help {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+.tidrapport-error {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-error);
+}
+.tidrapport-error:empty {
+  display: none;
+}
+.tidrapport-newrow {
+  display: flex;
+  gap: var(--size-2-2);
+}
+.tidrapport-newrow input {
+  flex: 1;
+  min-width: 0;
+}
+.tidrapport-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-2-3);
+  margin-top: var(--size-2-3);
+}
+
+/* ---------- Sidopanel ---------- */
+.tidrapport-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+}
+.tidrapport-datenav {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-2);
+}
+.tidrapport-datelabel,
+.tidrapport-datepicker {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  font-weight: var(--font-semibold);
+}
+.tidrapport-week {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-2);
+}
+.tidrapport-week-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+.tidrapport-week-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--size-2-1);
+}
+.tidrapport-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  height: auto;
+  padding: var(--size-2-2) 0;
+  box-shadow: none;
+  border: 1px solid var(--background-modifier-border);
+}
+.tidrapport-day.is-weekend {
+  background: var(--background-secondary);
+}
+.tidrapport-day.is-selected {
+  border-color: var(--interactive-accent);
+  box-shadow: inset 0 0 0 1px var(--interactive-accent);
+}
+.tidrapport-day-name {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.tidrapport-day-total,
+.tidrapport-tid,
+.tidrapport-total-sum,
+.tidrapport-code {
+  font-family: var(--font-monospace);
+  font-variant-numeric: tabular-nums;
+}
+.tidrapport-day-flag {
+  position: absolute;
+  top: -6px;
+  right: -3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: var(--font-bold);
+  background: var(--color-orange);
+  color: var(--text-on-accent);
+}
+.tidrapport-entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--background-modifier-border);
+}
+.tidrapport-entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-1);
+  padding: var(--size-2-3) 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.tidrapport-entry-main {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-3);
+  min-width: 0;
+}
+.tidrapport-code {
+  font-size: var(--font-ui-small);
+}
+.tidrapport-act {
+  color: var(--text-accent);
+}
+.tidrapport-spacer {
+  flex: 1;
+}
+.tidrapport-tid {
+  white-space: nowrap;
+}
+.tidrapport-icon {
+  padding: var(--size-2-1);
+}
+.tidrapport-entry-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-2-2);
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+.tidrapport-comment {
+  overflow-wrap: anywhere;
+}
+.tidrapport-chip {
+  font-size: var(--font-ui-smaller);
+  padding: 0 var(--size-2-3);
+  border-radius: var(--radius-l);
+  color: var(--color-orange);
+  background: rgba(var(--color-orange-rgb), 0.12);
+}
+.tidrapport-chip.is-unknown {
+  color: var(--color-red);
+  background: rgba(var(--color-red-rgb), 0.12);
+}
+.tidrapport-chip.is-recurring {
+  color: var(--text-accent);
+  background: hsla(var(--interactive-accent-hsl), 0.12);
+}
+
+/* ---------- Återkommande poster (inställningar) ---------- */
+.tidrapport-weekdays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-2-1);
+}
+.tidrapport-weekdays button {
+  height: auto;
+  padding: var(--size-2-1) var(--size-2-3);
+  font-size: var(--font-ui-smaller);
+  box-shadow: none;
+}
+.tidrapport-weekdays button.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+.tidrapport-recurring .setting-item-control {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.tidrapport-recurring .setting-item-control input[type='text'] {
+  width: 9em;
+}
+.tidrapport-addtid {
+  font-size: var(--font-ui-smaller);
+  height: auto;
+  padding: 0 var(--size-2-3);
+  box-shadow: none;
+  border: 1px dashed var(--color-orange);
+  color: var(--color-orange);
+  background: transparent;
+}
+.tidrapport-fill {
+  display: inline-flex;
+  gap: var(--size-2-1);
+}
+.tidrapport-fill input {
+  width: 4.5em;
+  font-family: var(--font-monospace);
+}
+.tidrapport-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-2-2);
+  padding: var(--size-2-2) var(--size-2-3);
+  border-radius: var(--radius-s);
+  background: rgba(var(--color-red-rgb), 0.1);
+}
+.tidrapport-confirm span {
+  flex: 1;
+}
+.tidrapport-empty {
+  padding: var(--size-4-4) 0;
+  text-align: center;
+  color: var(--text-muted);
+  border-top: 1px solid var(--background-modifier-border);
+}
+.tidrapport-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-2);
+  padding: var(--size-2-3);
+  border-radius: var(--radius-s);
+  background: rgba(var(--color-red-rgb), 0.08);
+}
+.tidrapport-warnings-title {
+  font-weight: var(--font-semibold);
+  color: var(--text-error);
+}
+.tidrapport-warning code {
+  display: block;
+  overflow-x: auto;
+  white-space: pre;
+}
+.tidrapport-warning-reason {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+.tidrapport-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-1);
+}
+.tidrapport-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: var(--font-semibold);
+}
+.tidrapport-incomplete {
+  font-size: var(--font-ui-smaller);
+  color: var(--color-orange);
+}
+.tidrapport-openfile {
+  font-size: var(--font-ui-smaller);
+}
+.tidrapport-add {
+  width: 100%;
+}
+.tidrapport-export-btn {
+  width: 100%;
+}
+
+/* ---------- Export ---------- */
+.tidrapport-export-problems {
+  padding-left: var(--size-4-4);
+}
+.tidrapport-export-problems li + li {
+  margin-top: var(--size-2-2);
+}
+.tidrapport-command {
+  white-space: pre-wrap;
+  word-break: break-all;
+  user-select: text;
+  font-size: var(--font-ui-smaller);
+  padding: var(--size-4-2);
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+}
+
+/* ---------- Återkommande: intervall och formulärets kryssruta ---------- */
+.tidrapport-recurring-interval {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-2-2);
+  margin-top: var(--size-2-2);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-normal);
+}
+.tidrapport-recurring-interval input[type='number'] {
+  width: 4.5em;
+}
+.tidrapport-check {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-2);
+}
+.tidrapport-recurring-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-2);
+  padding-left: var(--size-4-6);
+}
+
+/* ---------- Export: valrutan ---------- */
+.tidrapport-export-days {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+}
+.tidrapport-export-days th,
+.tidrapport-export-days td {
+  padding: var(--size-2-1) var(--size-2-2);
+  text-align: right;
+}
+.tidrapport-export-days tr > th:first-child {
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: var(--font-normal);
+}
+.tidrapport-export-choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-3);
+  margin-top: var(--size-4-3);
+}
+.tidrapport-export-from {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-3);
+}
+.tidrapport-export-warnings {
+  padding-left: var(--size-4-4);
+  font-size: var(--font-ui-smaller);
+  color: var(--color-orange);
+}
+.tidrapport-export-warnings:empty {
+  display: none;
+}
+.tidrapport-export-warnings li + li {
+  margin-top: var(--size-2-1);
+}

@@ -1,0 +1,9 @@
+{
+  "id": "tidrapport",
+  "name": "Tidrapport",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Tidrapportering per projekt och aktivitet i dagsanteckningar.",
+  "author": "RobertLBM",
+  "isDesktopOnly": false
+}
